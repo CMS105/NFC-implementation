@@ -7,7 +7,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.nfclpgreader.data.model.Customer
 import com.example.nfclpgreader.data.repository.CustomerRepository
-import com.example.nfclpgreader.data.repository.RoomCustomerRepositoryImpl
+import com.example.nfclpgreader.data.repository.SupabaseCustomerRepository
 import com.example.nfclpgreader.nfc.NfcParser
 import com.example.nfclpgreader.nfc.NfcStatus
 import com.example.nfclpgreader.nfc.ParsedNfcData
@@ -36,7 +36,7 @@ sealed class ScanUiState {
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository: CustomerRepository = RoomCustomerRepositoryImpl(application.applicationContext)
+    private val repository: CustomerRepository = SupabaseCustomerRepository()
 
     private val _currentScreen = MutableStateFlow<AppScreen>(AppScreen.Home)
     val currentScreen: StateFlow<AppScreen> = _currentScreen.asStateFlow()
